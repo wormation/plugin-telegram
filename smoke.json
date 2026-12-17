@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "variables": {},
+  "flows": [
+    {
+      "key": "56bd1c10-77be-4a2c-a0eb-1595bf2aeb34",
+      "name": "Telegram · send message",
+      "credentials": [
+        {
+          "type": "plugin:e1e18df73628299a17fe5b0ea1ffa10c7ef99238e0c2daf4e7dcabdcf6e771b8",
+          "name": "Telegram smoke bot"
+        }
+      ],
+      "settings": {
+        "tags": [
+          "node-smoke-test"
+        ]
+      },
+      "definition": {
+        "edges": [
+          {
+            "from": "start",
+            "to": "send"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "start",
+            "type": "trigger.start",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "config": {}
+          },
+          {
+            "id": "send",
+            "type": "tenantpkg.telegram.telegram.messages@0.1.0:839025f1f69d63ebfe634d1d6bca744b6c6a8a63d66fa056588f2a2b28b91eaf",
+            "position": {
+              "x": 270,
+              "y": 0
+            },
+            "config": {
+              "operation": "send",
+              "body": "{{ $json }}",
+              "credential": "rustmation:credential:0"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
