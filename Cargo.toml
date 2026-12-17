@@ -1,0 +1,16 @@
+[package]
+name = "plugin-telegram"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[lib]
+name = "guest"
+crate-type = ["cdylib"]
+
+[dependencies]
+serde = "1"
+serde_json = "1"
+wormation-plugin-sdk = { version = "=0.2.0", features = ["guest-v3"] }
+
+[workspace]

@@ -1,0 +1,23 @@
+id = "telegram"
+version = "0.1.0"
+kinds = ["telegram.messages"]
+hosts = ["api.telegram.org"]
+icon = "send"
+protocol = "0.3.0"
+
+[execution."telegram.messages"]
+automatic_retry = true
+requires = ["expressions", "batch", "http", "http-body-10m"]
+
+
+[[credential_types]]
+id = "account"
+label = "Telegram Bot"
+origin = "https://api.telegram.org"
+fields = [{ name = "token", label = "API token", secret = true }]
+auth = { kind = "secret_path", prefix = "bot", path = "/sendMessage", token = "token" }
+
+[[credential_bindings]]
+type = "account"
+kinds = ["telegram.messages"]
+required = true
