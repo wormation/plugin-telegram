@@ -7,7 +7,7 @@
       "name": "Telegram · send message",
       "credentials": [
         {
-          "type": "plugin:e1e18df73628299a17fe5b0ea1ffa10c7ef99238e0c2daf4e7dcabdcf6e771b8",
+          "type": "plugin:ef211c47519608b3bded6b5775b374113b902b16d3708c8a002d9b962788156b",
           "name": "Telegram smoke bot"
         }
       ],
@@ -21,6 +21,10 @@
           {
             "from": "start",
             "to": "send"
+          },
+          {
+            "from": "send",
+            "to": "receipt"
           }
         ],
         "nodes": [
@@ -35,7 +39,7 @@
           },
           {
             "id": "send",
-            "type": "tenantpkg.telegram.telegram.messages@0.1.0:839025f1f69d63ebfe634d1d6bca744b6c6a8a63d66fa056588f2a2b28b91eaf",
+            "type": "tenantpkg.telegram.telegram.messages@0.2.0:83566e7384a35c0e0bd8cd722727c9fb5477682d9945d32af0e1d3f2e890c6f8",
             "position": {
               "x": 270,
               "y": 0
@@ -44,6 +48,23 @@
               "operation": "send",
               "body": "{{ $json }}",
               "credential": "rustmation:credential:0"
+            }
+          },
+          {
+            "id": "receipt",
+            "type": "core.set",
+            "position": {
+              "x": 540,
+              "y": 0
+            },
+            "config": {
+              "keepOnlySet": true,
+              "assignments": [
+                {
+                  "name": "messageId",
+                  "value": "{{ $json.result.message_id }}"
+                }
+              ]
             }
           }
         ]
