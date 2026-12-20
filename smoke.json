@@ -7,7 +7,7 @@
       "name": "Telegram · send message",
       "credentials": [
         {
-          "type": "plugin:ef211c47519608b3bded6b5775b374113b902b16d3708c8a002d9b962788156b",
+          "type": "plugin:9b40fd60dca0e9225fe3bbab2cf3a9d63cdf1aca8240be20ec6bfa37ab349d78",
           "name": "Telegram smoke bot"
         }
       ],
@@ -39,7 +39,7 @@
           },
           {
             "id": "send",
-            "type": "tenantpkg.telegram.telegram.messages@0.2.0:83566e7384a35c0e0bd8cd722727c9fb5477682d9945d32af0e1d3f2e890c6f8",
+            "type": "tenantpkg.telegram.telegram.messages@0.2.0:fa4f324c74c4679a13ec415a2bfdf734249306767a1976bc12377fd3c75021a4",
             "position": {
               "x": 270,
               "y": 0
